@@ -30,7 +30,7 @@ history AS (
     FROM performance GROUP BY loan_id
 ),
 joined AS (
-    SELECT o.loan_id, o.first_month, o.window_end,
+    SELECT o.vintage, o.loan_id, o.first_month, o.window_end,
            h.first_seen, h.last_seen, e.exit_code, e.exit_month,
            s.first_serious_month,
            coalesce(s.forbearance_at_default, false) AS forbearance_at_default,
@@ -58,7 +58,7 @@ decided AS (
         END AS exclusion_reason
     FROM joined
 )
-SELECT loan_id, first_month, window_end, first_seen, exclusion_reason,
+SELECT vintage, loan_id, first_month, window_end, first_seen, exclusion_reason,
        CASE WHEN exclusion_reason IS NULL THEN defaulted::INTEGER END AS defaulted,
        least(first_serious_month, CASE WHEN exit_code IN ('02', '03', '09') THEN exit_month END)
            - first_month + 1 AS default_month,

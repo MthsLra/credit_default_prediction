@@ -104,6 +104,16 @@ def test_excluded_loans_stay_out_of_the_forbearance_rate(tmp_path):
     assert float(row["default_rate_without_forbearance"]) == 1.0
 
 
+def test_holdout_outcomes_are_hidden_from_the_report(tmp_path):
+    config = {**CONFIG, "splits": {"holdout_from": 2005}}
+    generate(tmp_path / "raw", range(2004, 2006), loans_per_year=100)
+    build(tmp_path / "raw", tmp_path / "work", tmp_path / "reports", config)
+    with (tmp_path / "reports/vintage_summary.csv").open() as f:
+        shown, hidden = csv.DictReader(f)
+    assert shown["default_rate"] and int(hidden["loans"]) == 100
+    assert not any(hidden[c] for c in hidden if "default" in c)
+
+
 def test_not_available_codes_become_null(tmp_path):
     missing = loan(1, classic_fico=9999, ltv=999, cltv=999, dti=999, mi_pct=999, units=99,
                    num_borrowers=99, first_time_homebuyer=9, occupancy=9, purpose=9, channel=9,
@@ -138,6 +148,23 @@ def test_zip_remade_by_macos_is_accepted(tmp_path):
             b.writestr(f"__MACOSX/sample_2005/._{name}", "junk")
     table = build(tmp_path / "raw", tmp_path / "work", tmp_path / "reports", CONFIG)
     assert duckdb.sql(f"SELECT count(*) FROM '{table}'").fetchall() == [(1,)]
+
+
+def test_stray_loan_keeps_its_own_year(tmp_path):
+    stray = "F06Q10000001"
+    loans = [loan(n) for n in range(2, 1002)] + [loan(1, loan_id=stray)]
+    months = [{**r, "loan_id": stray} for r in history(1)]
+    result = run(tmp_path, loans, months)
+    assert result[1]["vintage"] == 2006 and result[2]["vintage"] == 2005
+
+
+def test_same_loan_in_two_files_stops_the_build(tmp_path):
+    twice = [loan(n) for n in range(1, 1002)]
+    write_year(tmp_path / "raw", 2005, twice, history(1))
+    next_year = [{**r, "loan_id": r["loan_id"].replace("F05", "F06")} for r in twice[1:]]
+    write_year(tmp_path / "raw", 2006, next_year + [loan(1)], history(1))
+    with pytest.raises(DataCheckError, match="more than one year"):
+        build(tmp_path / "raw", tmp_path / "work", tmp_path / "reports", CONFIG)
 
 
 def test_changed_file_layout_stops_the_build(tmp_path, monkeypatch):

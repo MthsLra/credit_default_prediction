@@ -5,6 +5,9 @@ label:
 data:
   expected_loans_per_full_year: 50000
 
+splits:
+  holdout_from: 2022       # reports hide outcomes from this year on until the final test
+
 # The only columns a model may use. All are fixed when the loan is made.
 features:
   - credit_score

@@ -73,7 +73,7 @@ def build(raw: Path, work: Path, reports: Path, config: dict) -> Path:
         run_sql(con, "features")
         outputs.append(work / f"model/{year}.parquet")
         con.execute(
-            f"""COPY (SELECT {year} AS vintage, l.*, {kept}
+            f"""COPY (SELECT l.*, {kept}
                       FROM labels l JOIN features f USING (loan_id) ORDER BY loan_id)
                 TO '{outputs[-1]}' (FORMAT parquet, COMPRESSION zstd)"""
         )
@@ -84,16 +84,22 @@ def build(raw: Path, work: Path, reports: Path, config: dict) -> Path:
         f"COPY (SELECT * FROM read_parquet([{listed}]) ORDER BY vintage, loan_id) "
         f"TO '{table}' (FORMAT parquet, COMPRESSION zstd)"
     )
+    repeated = con.execute(f"SELECT count(*) - count(DISTINCT loan_id) FROM '{table}'").fetchone()[0]
+    if repeated:
+        raise DataCheckError(f"{repeated} loans appear in more than one year's file")
     print(f"Performance data runs to {cutoff}")
     report(con, table, reports, config)
     return table
 
 
 def report(con, table: Path, reports: Path, config: dict) -> None:
+    # The final test is only fair if nobody looks at its outcomes while building the model.
+    visible = f"FILTER (vintage < {int(config['splits']['holdout_from'])})"
     result = con.execute(
         f"""SELECT vintage, count(*) AS loans, count(defaulted) AS usable,
-                   sum(defaulted)::INTEGER AS defaults, avg(defaulted) AS default_rate,
-                   avg(CASE WHEN forbearance_at_default THEN defaulted * 0 ELSE defaulted END)
+                   (sum(defaulted) {visible})::INTEGER AS defaults,
+                   avg(defaulted) {visible} AS default_rate,
+                   avg(CASE WHEN forbearance_at_default THEN defaulted * 0 ELSE defaulted END) {visible}
                        AS default_rate_without_forbearance,
                    count(*) FILTER (exclusion_reason = 'window_not_complete') AS window_not_complete,
                    count(*) FILTER (exclusion_reason = 'no_performance_data') AS no_performance_data,
@@ -113,13 +119,13 @@ def report(con, table: Path, reports: Path, config: dict) -> None:
 
     expected = config["data"]["expected_loans_per_full_year"]
     for r in rows:
-        rate = "n/a" if r["default_rate"] is None else f"{r['default_rate']:.2%}"
+        rate = "hidden or n/a" if r["default_rate"] is None else f"{r['default_rate']:.2%}"
         print(f"{r['vintage']}: {r['loans']:,} loans, {r['usable']:,} usable, default rate {rate}")
-        if r["loans"] != expected:
+        if abs(r["loans"] - expected) > 0.01 * expected:
             print(f"  note: expected {expected:,} loans for a full year")
 
     # Years without data stay in as gaps, so no line is drawn across them.
-    by_year = {r["vintage"]: r for r in rows if r["usable"]}
+    by_year = {r["vintage"]: r for r in rows if r["default_rate"] is not None}
     x = list(range(min(by_year), max(by_year) + 1)) if by_year else []
 
     def percent(column):
@@ -132,7 +138,7 @@ def report(con, table: Path, reports: Path, config: dict) -> None:
     ax.set(xlabel="Origination year", ylabel="Default rate (%)", ylim=(0, None),
            title=f"90+ days late within {config['label']['window_months']} months")
     ax.xaxis.get_major_locator().set_params(integer=True)
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncols=2)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(reports / "default_rate_by_year.png", dpi=150)

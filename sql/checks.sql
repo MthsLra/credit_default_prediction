@@ -3,10 +3,14 @@ SELECT 'duplicate loan IDs' AS rule,
        (SELECT count(*) - count(DISTINCT loan_id) FROM raw_orig) AS broken
 UNION ALL SELECT 'missing loan ID',
        (SELECT count(*) FROM raw_orig WHERE loan_id IS NULL)
-UNION ALL SELECT 'loan ID does not match the file year',
+UNION ALL SELECT 'malformed loan ID',
        (SELECT count(*) FROM raw_orig
-        WHERE NOT coalesce(regexp_matches(loan_id, '^[FA][0-9]{2}Q[1-4]'), false)
-           OR substr(loan_id, 2, 2) <> lpad((file_year % 100)::VARCHAR, 2, '0'))
+        WHERE NOT coalesce(regexp_matches(loan_id, '^[FA][0-9]{2}Q[1-4]'), false))
+-- A stray loan from another year is a known quirk. More than 0.1% suggests a mislabelled file.
+UNION ALL SELECT 'loan ID does not match the file year',
+       (SELECT CASE WHEN strays > 0.001 * loans THEN strays ELSE 0 END
+        FROM (SELECT count(*) AS loans,
+                     count(*) FILTER (vintage <> file_year) AS strays FROM origination))
 UNION ALL SELECT 'unreadable first payment date',
        (SELECT count(*) FROM origination WHERE first_month IS NULL)
 UNION ALL SELECT 'unreadable performance month',

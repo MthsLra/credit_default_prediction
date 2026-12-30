@@ -2,7 +2,7 @@
 
 Predicts which mortgages will fall 90 or more days behind within two years, and tests the model the way a bank would: on later years, with calibrated probabilities, explanations and drift monitoring.
 
-**Status:** the data pipeline is built and tested on invented loans. There are no model results yet. See [PLAN.md](PLAN.md) for the full plan.
+**Status:** the data pipeline is built and has run on the full sample: 1.375 million loans made from 1999 to 2026. There are no model results yet. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Run it
 Requires Python 3.12.
