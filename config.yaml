@@ -1,0 +1,33 @@
+label:
+  window_months: 24        # counted from the first payment month, inclusive
+  delinquency_buckets: 3   # 3 = 90 to 119 days late
+
+data:
+  expected_loans_per_full_year: 50000
+
+# The only columns a model may use. All are fixed when the loan is made.
+features:
+  - credit_score
+  - ltv
+  - cltv
+  - dti
+  - mi_pct
+  - orig_upb
+  - term_months
+  - units
+  - multiple_borrowers
+  - first_time_buyer
+  - occupancy
+  - purpose
+  - channel
+  - property_type
+  - relief_refinance
+
+# Kept for segment analysis or a side comparison, never used by the main model.
+analysis_only:
+  - state
+  - orig_rate
+
+duckdb:
+  memory_limit: 3GB
+  threads: 4

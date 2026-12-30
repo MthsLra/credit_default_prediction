@@ -1,0 +1,12 @@
+# Freddie Mac data must never be committed: the terms prohibit redistribution.
+data/
+*.parquet
+*.zip
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlflow.db
+.DS_Store
