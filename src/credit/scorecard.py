@@ -104,9 +104,13 @@ def fit_binning(x: np.ndarray, y: np.ndarray, direction: int | None, settings: d
     loans = np.bincount(position)
     bads = np.bincount(position, weights=y)
     base = y.mean()
-    # Blend in 20 average-risk defaults, so tiny bins stay close to neutral.
-    prior = settings["min_bin_defaults"] / base
-    woe = logit((bads + settings["min_bin_defaults"]) / (loans + prior)) - logit(base)
+    # Categories and missing values can be rare, so blend in some average-risk defaults to keep
+    # tiny groups close to neutral. Numeric ranges are already large enough, and blending them
+    # could reverse the order of two neighbours.
+    enough = np.array([edges is not None and key != -1 for key in keys.tolist()])
+    enough &= bads >= settings["min_bin_defaults"]
+    extra = np.where(enough, 0, settings["min_bin_defaults"])
+    woe = logit((bads + extra) / (loans + extra / base)) - logit(base)
     spread = bads / bads.sum() - (loans - bads) / (loans - bads).sum()
     result.information_value = float((spread * woe).sum())
     for i, key in enumerate(keys.tolist()):

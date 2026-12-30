@@ -1,256 +1,256 @@
 test_year,feature,used,weight,why_dropped
-2005,credit_score,True,0.96526,
-2005,ltv,True,0.34436,
-2005,cltv,True,0.2552,
-2005,dti,True,0.50187,
-2005,mi_pct,True,0.08131,
-2005,orig_upb,True,1.15684,
-2005,term_months,True,0.57449,
+2005,credit_score,True,0.8881,
+2005,ltv,True,0.31324,
+2005,cltv,True,0.21708,
+2005,dti,True,0.47723,
+2005,mi_pct,True,0.09188,
+2005,orig_upb,True,1.03546,
+2005,term_months,True,0.56182,
 2005,units,False,,too little information
-2005,multiple_borrowers,True,0.76705,
+2005,multiple_borrowers,True,0.76298,
 2005,first_time_buyer,False,,too little information
 2005,occupancy,False,,too little information
 2005,purpose,False,,too little information
-2005,channel,True,0.84039,
-2005,property_type,True,0.85056,
+2005,channel,True,0.88436,
+2005,property_type,True,0.7089,
 2005,relief_refinance,False,,too little information
-2006,credit_score,True,0.96459,
-2006,ltv,True,0.40189,
-2006,cltv,True,0.13349,
-2006,dti,True,0.48844,
-2006,mi_pct,True,0.09764,
-2006,orig_upb,True,1.12871,
-2006,term_months,True,0.54977,
+2006,credit_score,True,0.87991,
+2006,ltv,True,0.34725,
+2006,cltv,True,0.12533,
+2006,dti,True,0.44493,
+2006,mi_pct,True,0.10807,
+2006,orig_upb,True,1.02897,
+2006,term_months,True,0.52724,
 2006,units,False,,too little information
-2006,multiple_borrowers,True,0.78138,
+2006,multiple_borrowers,True,0.75573,
 2006,first_time_buyer,False,,too little information
 2006,occupancy,False,,too little information
 2006,purpose,False,,overlaps with other inputs
-2006,channel,True,0.78255,
-2006,property_type,True,0.86359,
+2006,channel,True,0.80099,
+2006,property_type,True,0.78654,
 2006,relief_refinance,False,,too little information
-2007,credit_score,True,0.94302,
-2007,ltv,True,0.34538,
-2007,cltv,True,0.17207,
-2007,dti,True,0.4764,
-2007,mi_pct,True,0.1378,
-2007,orig_upb,True,1.05345,
-2007,term_months,True,0.62218,
+2007,credit_score,True,0.88546,
+2007,ltv,True,0.33716,
+2007,cltv,True,0.13942,
+2007,dti,True,0.45987,
+2007,mi_pct,True,0.12491,
+2007,orig_upb,True,1.03478,
+2007,term_months,True,0.59771,
 2007,units,False,,too little information
-2007,multiple_borrowers,True,0.84248,
+2007,multiple_borrowers,True,0.82305,
 2007,first_time_buyer,False,,too little information
 2007,occupancy,False,,too little information
 2007,purpose,False,,too little information
-2007,channel,True,0.83449,
-2007,property_type,True,0.67233,
+2007,channel,True,0.83273,
+2007,property_type,True,0.66761,
 2007,relief_refinance,False,,too little information
-2008,credit_score,True,0.9448,
-2008,ltv,True,0.34465,
-2008,cltv,True,0.19406,
-2008,dti,True,0.4029,
-2008,mi_pct,True,0.13457,
-2008,orig_upb,True,0.92462,
-2008,term_months,True,0.60688,
+2008,credit_score,True,0.89627,
+2008,ltv,True,0.33427,
+2008,cltv,True,0.16117,
+2008,dti,True,0.39067,
+2008,mi_pct,True,0.12486,
+2008,orig_upb,True,0.9125,
+2008,term_months,True,0.58577,
 2008,units,False,,too little information
-2008,multiple_borrowers,True,0.88181,
+2008,multiple_borrowers,True,0.8756,
 2008,first_time_buyer,False,,too little information
 2008,occupancy,False,,too little information
 2008,purpose,False,,too little information
-2008,channel,True,0.82815,
-2008,property_type,True,0.67627,
+2008,channel,True,0.82431,
+2008,property_type,True,0.66688,
 2008,relief_refinance,False,,too little information
-2009,credit_score,True,0.95131,
-2009,ltv,True,0.28472,
-2009,cltv,True,0.37104,
-2009,dti,True,0.47815,
-2009,mi_pct,True,0.03816,
-2009,orig_upb,True,1.14088,
-2009,term_months,True,0.55781,
+2009,credit_score,True,0.91155,
+2009,ltv,True,0.2528,
+2009,cltv,True,0.33868,
+2009,dti,True,0.46136,
+2009,mi_pct,True,0.06714,
+2009,orig_upb,True,1.16784,
+2009,term_months,True,0.54936,
 2009,units,False,,too little information
-2009,multiple_borrowers,True,0.84006,
+2009,multiple_borrowers,True,0.86436,
 2009,first_time_buyer,False,,too little information
 2009,occupancy,False,,too little information
 2009,purpose,False,,too little information
-2009,channel,True,0.78076,
-2009,property_type,True,0.97027,
+2009,channel,True,0.76108,
+2009,property_type,True,0.97622,
 2009,relief_refinance,False,,too little information
-2010,credit_score,True,0.96268,
-2010,ltv,True,0.0225,
-2010,cltv,True,0.58899,
-2010,dti,True,0.46453,
-2010,mi_pct,True,0.17608,
-2010,orig_upb,True,1.22708,
-2010,term_months,True,0.50056,
+2010,credit_score,True,0.92937,
+2010,ltv,True,0.01934,
+2010,cltv,True,0.56534,
+2010,dti,True,0.46112,
+2010,mi_pct,True,0.18709,
+2010,orig_upb,True,1.13061,
+2010,term_months,True,0.50227,
 2010,units,False,,too little information
-2010,multiple_borrowers,True,0.9185,
+2010,multiple_borrowers,True,0.91513,
 2010,first_time_buyer,False,,too little information
 2010,occupancy,False,,too little information
-2010,purpose,True,0.47127,
-2010,channel,True,0.66257,
+2010,purpose,True,0.42619,
+2010,channel,True,0.67368,
 2010,property_type,False,,too little information
 2010,relief_refinance,False,,too little information
-2011,credit_score,True,0.97789,
-2011,ltv,True,0.22674,
-2011,cltv,True,0.40603,
-2011,dti,True,0.52347,
-2011,mi_pct,True,0.13886,
-2011,orig_upb,True,1.06506,
-2011,term_months,True,0.5631,
+2011,credit_score,True,0.95337,
+2011,ltv,True,0.21392,
+2011,cltv,True,0.39027,
+2011,dti,True,0.49622,
+2011,mi_pct,True,0.15139,
+2011,orig_upb,True,1.0758,
+2011,term_months,True,0.52943,
 2011,units,False,,too little information
-2011,multiple_borrowers,True,0.94457,
+2011,multiple_borrowers,True,0.9404,
 2011,first_time_buyer,False,,too little information
 2011,occupancy,False,,too little information
 2011,purpose,False,,too little information
-2011,channel,True,0.81532,
+2011,channel,True,0.79437,
 2011,property_type,False,,too little information
 2011,relief_refinance,False,,too little information
-2012,credit_score,True,0.97195,
-2012,ltv,True,0.23014,
-2012,cltv,True,0.40807,
-2012,dti,True,0.53837,
-2012,mi_pct,True,0.1233,
-2012,orig_upb,True,1.41033,
-2012,term_months,True,0.53528,
+2012,credit_score,True,0.95041,
+2012,ltv,True,0.2141,
+2012,cltv,True,0.3969,
+2012,dti,True,0.52625,
+2012,mi_pct,True,0.12501,
+2012,orig_upb,True,1.35718,
+2012,term_months,True,0.52995,
 2012,units,False,,too little information
-2012,multiple_borrowers,True,0.95717,
+2012,multiple_borrowers,True,0.95378,
 2012,first_time_buyer,False,,too little information
 2012,occupancy,False,,too little information
 2012,purpose,False,,too little information
-2012,channel,True,0.67098,
+2012,channel,True,0.68553,
 2012,property_type,False,,too little information
 2012,relief_refinance,False,,too little information
-2013,credit_score,True,0.96586,
-2013,ltv,True,0.2436,
-2013,cltv,True,0.4243,
-2013,dti,True,0.53795,
-2013,mi_pct,True,0.07932,
-2013,orig_upb,True,1.5913,
-2013,term_months,True,0.52011,
+2013,credit_score,True,0.9431,
+2013,ltv,True,0.21997,
+2013,cltv,True,0.41529,
+2013,dti,True,0.53231,
+2013,mi_pct,True,0.09814,
+2013,orig_upb,True,1.53598,
+2013,term_months,True,0.51549,
 2013,units,False,,too little information
-2013,multiple_borrowers,True,0.95408,
+2013,multiple_borrowers,True,0.95251,
 2013,first_time_buyer,False,,too little information
 2013,occupancy,False,,too little information
 2013,purpose,False,,too little information
-2013,channel,True,0.56533,
+2013,channel,True,0.5656,
 2013,property_type,False,,too little information
 2013,relief_refinance,False,,too little information
-2014,credit_score,True,0.95515,
-2014,ltv,True,0.29232,
-2014,cltv,True,0.42029,
-2014,dti,True,0.54688,
-2014,mi_pct,True,0.02083,
-2014,orig_upb,True,1.69674,
-2014,term_months,True,0.52424,
+2014,credit_score,True,0.92809,
+2014,ltv,True,0.2742,
+2014,cltv,True,0.42318,
+2014,dti,True,0.53987,
+2014,mi_pct,True,0.03479,
+2014,orig_upb,True,1.61564,
+2014,term_months,True,0.52687,
 2014,units,False,,too little information
-2014,multiple_borrowers,True,0.95041,
+2014,multiple_borrowers,True,0.94822,
 2014,first_time_buyer,False,,too little information
 2014,occupancy,False,,too little information
 2014,purpose,False,,too little information
-2014,channel,True,0.50434,
+2014,channel,True,0.5084,
 2014,property_type,False,,too little information
 2014,relief_refinance,False,,too little information
-2015,credit_score,True,0.92918,
-2015,ltv,True,0.31708,
-2015,cltv,True,0.43721,
-2015,dti,True,0.55503,
-2015,mi_pct,True,0.02701,
-2015,orig_upb,True,1.82709,
-2015,term_months,True,0.543,
+2015,credit_score,True,0.91422,
+2015,ltv,True,0.29446,
+2015,cltv,True,0.41436,
+2015,dti,True,0.54749,
+2015,mi_pct,True,0.06076,
+2015,orig_upb,True,1.78187,
+2015,term_months,True,0.54772,
 2015,units,False,,too little information
-2015,multiple_borrowers,True,0.94464,
+2015,multiple_borrowers,True,0.94654,
 2015,first_time_buyer,False,,too little information
 2015,occupancy,False,,too little information
-2015,purpose,True,0.54822,
-2015,channel,True,0.46896,
+2015,purpose,True,0.53348,
+2015,channel,True,0.45218,
 2015,property_type,False,,too little information
 2015,relief_refinance,False,,too little information
-2016,credit_score,True,0.901,
-2016,ltv,True,0.3062,
-2016,cltv,True,0.38251,
-2016,dti,True,0.62311,
-2016,mi_pct,True,0.01991,
+2016,credit_score,True,0.89287,
+2016,ltv,True,0.29747,
+2016,cltv,True,0.36141,
+2016,dti,True,0.61809,
+2016,mi_pct,True,0.0479,
 2016,orig_upb,False,,too little information
-2016,term_months,True,0.63863,
+2016,term_months,True,0.62194,
 2016,units,False,,too little information
-2016,multiple_borrowers,True,0.91433,
+2016,multiple_borrowers,True,0.91792,
 2016,first_time_buyer,False,,too little information
 2016,occupancy,False,,too little information
-2016,purpose,True,0.18095,
-2016,channel,True,0.4342,
+2016,purpose,True,0.16053,
+2016,channel,True,0.42665,
 2016,property_type,False,,too little information
 2016,relief_refinance,False,,too little information
-2017,credit_score,True,0.90094,
-2017,ltv,True,0.24209,
-2017,cltv,True,0.56232,
-2017,dti,True,0.6161,
-2017,mi_pct,True,0.00539,
+2017,credit_score,True,0.88407,
+2017,ltv,True,0.21862,
+2017,cltv,True,0.55162,
+2017,dti,True,0.60291,
+2017,mi_pct,True,0.02236,
 2017,orig_upb,False,,too little information
-2017,term_months,True,0.6084,
+2017,term_months,True,0.60078,
 2017,units,False,,too little information
-2017,multiple_borrowers,True,0.91032,
+2017,multiple_borrowers,True,0.91177,
 2017,first_time_buyer,False,,too little information
 2017,occupancy,False,,too little information
-2017,purpose,True,0.9861,
-2017,channel,True,0.43698,
+2017,purpose,True,0.97538,
+2017,channel,True,0.43475,
 2017,property_type,False,,too little information
 2017,relief_refinance,False,,too little information
-2018,credit_score,True,0.91313,
-2018,ltv,True,0.28871,
-2018,cltv,True,0.3933,
-2018,dti,True,0.64099,
-2018,mi_pct,True,0.07244,
+2018,credit_score,True,0.89547,
+2018,ltv,True,0.27973,
+2018,cltv,True,0.38536,
+2018,dti,True,0.62591,
+2018,mi_pct,True,0.07104,
 2018,orig_upb,False,,too little information
-2018,term_months,True,0.63306,
+2018,term_months,True,0.6251,
 2018,units,False,,too little information
-2018,multiple_borrowers,True,0.93303,
+2018,multiple_borrowers,True,0.93173,
 2018,first_time_buyer,False,,too little information
 2018,occupancy,False,,too little information
 2018,purpose,False,,too little information
-2018,channel,True,0.48236,
+2018,channel,True,0.48102,
 2018,property_type,False,,too little information
 2018,relief_refinance,False,,too little information
-2019,credit_score,True,0.91565,
-2019,ltv,True,0.28212,
-2019,cltv,True,0.39997,
-2019,dti,True,0.6422,
-2019,mi_pct,True,0.07598,
+2019,credit_score,True,0.89758,
+2019,ltv,True,0.27305,
+2019,cltv,True,0.39231,
+2019,dti,True,0.62701,
+2019,mi_pct,True,0.07418,
 2019,orig_upb,False,,too little information
-2019,term_months,True,0.6251,
+2019,term_months,True,0.61852,
 2019,units,False,,too little information
-2019,multiple_borrowers,True,0.94282,
+2019,multiple_borrowers,True,0.94205,
 2019,first_time_buyer,False,,too little information
 2019,occupancy,False,,too little information
 2019,purpose,False,,too little information
-2019,channel,True,0.49612,
+2019,channel,True,0.49471,
 2019,property_type,False,,too little information
 2019,relief_refinance,False,,too little information
-2020,credit_score,True,0.92033,
-2020,ltv,True,0.27857,
-2020,cltv,True,0.40353,
-2020,dti,True,0.64636,
-2020,mi_pct,True,0.08735,
+2020,credit_score,True,0.90313,
+2020,ltv,True,0.26979,
+2020,cltv,True,0.39613,
+2020,dti,True,0.63172,
+2020,mi_pct,True,0.08571,
 2020,orig_upb,False,,too little information
-2020,term_months,True,0.61681,
+2020,term_months,True,0.611,
 2020,units,False,,too little information
-2020,multiple_borrowers,True,0.95204,
+2020,multiple_borrowers,True,0.95153,
 2020,first_time_buyer,False,,too little information
 2020,occupancy,False,,too little information
 2020,purpose,False,,too little information
-2020,channel,True,0.50735,
+2020,channel,True,0.50589,
 2020,property_type,False,,too little information
 2020,relief_refinance,False,,too little information
-2021,credit_score,True,0.93693,
-2021,ltv,True,0.28978,
-2021,cltv,True,0.37957,
-2021,dti,True,0.65527,
-2021,mi_pct,True,0.12333,
+2021,credit_score,True,0.922,
+2021,ltv,True,0.28263,
+2021,cltv,True,0.37202,
+2021,dti,True,0.64313,
+2021,mi_pct,True,0.1225,
 2021,orig_upb,False,,too little information
-2021,term_months,True,0.61317,
+2021,term_months,True,0.60724,
 2021,units,False,,too little information
-2021,multiple_borrowers,True,0.95058,
+2021,multiple_borrowers,True,0.94936,
 2021,first_time_buyer,False,,too little information
 2021,occupancy,False,,too little information
 2021,purpose,False,,too little information
-2021,channel,True,0.4678,
+2021,channel,True,0.46624,
 2021,property_type,False,,too little information
 2021,relief_refinance,False,,too little information

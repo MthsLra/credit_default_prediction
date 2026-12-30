@@ -18,6 +18,6 @@ jobs:
       - run: pytest -q
       - name: Run the pipeline on invented data
         run: |
-          python -m credit.synthetic --out data/synthetic/raw
+          python -m credit.synthetic --out data/synthetic/raw --first-year 2000
           python -m credit.pipeline --raw data/synthetic/raw --work data/synthetic
-          python -m credit.backtest --table data/synthetic/model_table.parquet --reports data/synthetic/reports --private data/synthetic/reports --test-years 2006 2008
+          python -m credit.backtest --table data/synthetic/model_table.parquet --reports data/synthetic/reports --private data/synthetic/reports --test-years 2007 2008 --no-tracking

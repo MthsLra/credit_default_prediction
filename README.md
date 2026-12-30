@@ -2,18 +2,28 @@
 
 Predicts which mortgages will fall 90 or more days behind within two years, and tests the model the way a bank would: on later years, with calibrated probabilities, explanations and drift monitoring.
 
-**Status:** the data pipeline and a baseline scorecard are done, using a sample of 1.375 million loans. A LightGBM model comes next. See [PLAN.md](PLAN.md) for the full plan.
+**Status:** the data pipeline, a baseline scorecard and a LightGBM model are done, using a sample of 1.375 million loans. Calibration and explanations come next. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Results so far
-The scorecard is tested on each origination year from 2005 to 2021. Each test trains only on loans whose two-year outcome was already known when that year began.
+Both models are tested on each origination year from 2005 to 2021. Each test trains only on loans whose two-year outcome was already known when that year began.
 
 ![Scorecard results by year](reports/scorecard_by_year.png)
 
-- **It ranks risk well.** AUC is between 0.71 and 0.83, and beats the credit score alone in all 17 years.
-- **It doesn't foresee crises.** For 2007 loans it predicted a 1.1% default rate, and 4.9% defaulted. For 2019 it predicted 0.9%, against 4.6%.
+- **The scorecard ranks risk well.** AUC is between 0.71 and 0.83, and beats the credit score alone in all 17 years.
+- **Neither model foresees crises.** For 2007 loans the scorecard predicted a 1.1% default rate, and 4.9% defaulted. For 2019 it predicted 0.9%, against 4.6%.
 - **The definition of default matters.** Most 2019 defaults were loans in forbearance, an agreed payment pause. Without them, the rate is 0.4%.
 
-Loans from 2022 on are held back for one final test. Full figures are in [scorecard_results.csv](reports/scorecard_results.csv).
+Loans from 2022 on are held back for one final test. Full figures are in [reports/](reports/).
+
+## Why LightGBM?
+LightGBM builds many small decision trees, one after another, with each new tree correcting the errors left by the previous ones. The scorecard mostly adds up separate effects, such as so many points for the credit score and so many for the loan-to-value ratio. Trees can also learn combinations, such as a high loan-to-value ratio mattering more when the credit score is low. That often makes them more accurate on tabular data, but harder to explain. This part of the project asks whether the extra accuracy is worth the extra complexity. Both models are tested on the same loans, and LightGBM must follow common-sense rules, such as never raising the predicted risk because a credit score is higher. If the gain is small, the simpler scorecard may be the better choice for a bank.
+
+![LightGBM's gain over the scorecard by year](reports/lightgbm_gain.png)
+
+- **LightGBM ranks loans better on average.** Its AUC is 0.016 higher (95% interval 0.014 to 0.018), and clearly higher in 12 of the 17 years.
+- **Most of the gain comes from 2010 to 2015.** Up to a third of loans in those years came from a government scheme for borrowers with little or no home equity. The scorecard had seen few or none of them, and LightGBM ranked them better.
+- **Since 2016 the two are nearly tied.** The average gain is 0.003.
+- **Its probabilities are no better.** The Brier score, which measures probability errors, is slightly worse, so calibration is the next step.
 
 ## Run it
 Requires Python 3.12.
@@ -27,10 +37,10 @@ pytest
 Try the pipeline on invented loans:
 
 ```bash
-python -m credit.synthetic --out data/synthetic/raw
+python -m credit.synthetic --out data/synthetic/raw --first-year 2000
 python -m credit.pipeline --raw data/synthetic/raw --work data/synthetic
 python -m credit.backtest --table data/synthetic/model_table.parquet \
-  --reports data/synthetic/reports --private data/synthetic/reports --test-years 2006 2008
+  --reports data/synthetic/reports --private data/synthetic/reports --test-years 2007 2008 --no-tracking
 ```
 
 ## Use the real data

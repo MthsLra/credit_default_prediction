@@ -28,9 +28,19 @@ scorecard:
   base_odds: 50
   points_to_double_odds: 20
 
+gbm:
+  learning_rate: 0.08
+  max_trees: 500
+  stop_after_no_gain: 40   # trees added without a better validation AUC before stopping
+  grid:                    # every combination is tried on the validation year
+    num_leaves: [8, 24]
+    min_data_in_leaf: [200, 2000]
+  seed: 7
+
 evaluation:
   bootstrap_samples: 200
   workers: 4               # test years run at the same time
+  threads_per_worker: 2    # for LightGBM; faster than 1 on an 8-core M1
   seed: 7
 
 # The only columns a model may use. All are fixed when the loan is made.

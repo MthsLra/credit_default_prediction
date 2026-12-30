@@ -34,6 +34,11 @@ def load(table: Path, config: dict) -> Data:
         ["vintage", "window_end", "defaulted", "forbearance_at_default"]
         + [f"{c}::DOUBLE AS {c}" for c in numeric]
         + [f"coalesce({c}::VARCHAR, 'missing') AS {c}" for c in categorical]
+        # Only for the side comparison: the loan's rate relative to similar loans that month.
+        + [
+            """orig_rate - median(orig_rate) OVER (PARTITION BY first_month, term_months <= 180)
+               AS rate_spread"""
+        ]
     )
     raw = duckdb.execute(
         f"""SELECT {", ".join(selected)} FROM read_parquet(?)
@@ -41,7 +46,7 @@ def load(table: Path, config: dict) -> Data:
         [str(table), config["splits"]["holdout_from"]],
     ).fetchnumpy()
     columns = {
-        k: np.ma.filled(v.astype(float), np.nan) if k in numeric
+        k: np.ma.filled(v.astype(float), np.nan) if k in [*numeric, "rate_spread"]
         else np.ma.getdata(v).astype(str) if k in categorical  # sorts faster than objects
         else np.ma.getdata(v)
         for k, v in raw.items()

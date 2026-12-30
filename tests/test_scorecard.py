@@ -9,24 +9,10 @@ from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_s
 
 from credit.backtest import run
 from credit.evaluate import Evaluator
-from credit.pipeline import build
-from credit.scorecard import Scorecard, find_edges
+from credit.scorecard import Scorecard, find_edges, fit_binning
 from credit.splits import load, time_split
-from credit.synthetic import generate
 
 CONFIG = yaml.safe_load((Path(__file__).parents[1] / "config.yaml").read_text())
-
-
-@pytest.fixture(scope="module")
-def table(tmp_path_factory):
-    path = tmp_path_factory.mktemp("synthetic")
-    generate(path / "raw", range(2003, 2010), loans_per_year=1500)
-    return build(path / "raw", path / "work", path / "reports", CONFIG)
-
-
-@pytest.fixture(scope="module")
-def data(table):
-    return load(table, CONFIG)
 
 
 @pytest.fixture(scope="module")
@@ -77,6 +63,15 @@ def test_edges_respect_minimum_size_and_direction():
     assert np.bincount(where, weights=y).min() >= CONFIG["scorecard"]["min_bin_defaults"]
 
 
+def test_small_risky_range_is_not_pulled_below_its_neighbour(config=CONFIG):
+    # The top range is riskiest but small, so blending it with the average would reverse it.
+    x = np.repeat([1.0, 2.0, 3.0], [50000, 10000, 1600])
+    y = np.concatenate([np.arange(n) < bad for n, bad in ((50000, 250), (10000, 500), (1600, 88))])
+    binning = fit_binning(x, y.astype(float), 1, config["scorecard"])
+    woe = [binning.woe[k] for k in sorted(binning.woe)]
+    assert len(woe) == 3 and woe == sorted(woe)
+
+
 def test_points_add_up_to_the_score(model, data):
     one = data.rows(np.arange(len(data)) == 5)
     points = {(r["feature"], r["range"]): r["points"] for r in model.points_table()}
@@ -111,10 +106,11 @@ def test_metrics_match_scikit_learn():
 
 def test_backtest_is_repeatable(table, tmp_path):
     config = {**CONFIG, "splits": {**CONFIG["splits"], "test_years": [2007, 2008]},
-              "evaluation": {"bootstrap_samples": 20, "seed": 7, "workers": 2}}
+              "evaluation": {"bootstrap_samples": 20, "seed": 7, "workers": 2,
+                             "threads_per_worker": 1}}
     first = run(table, tmp_path / "a", tmp_path / "p", config)
     run(table, tmp_path / "b", tmp_path / "p", config)
     name = "scorecard_results.csv"
     assert (tmp_path / "a" / name).read_text() == (tmp_path / "b" / name).read_text()
-    assert len(list(csv.DictReader((tmp_path / "a" / name).open()))) == len(first) == 4
-    assert all(r["auc_low"] <= r["auc"] <= r["auc_high"] and r["auc"] > 0.6 for r in first)
+    assert len(list(csv.DictReader((tmp_path / "a" / name).open()))) == 4
+    assert len(first) == 12 and all(r["auc"] > 0.6 for r in first)

@@ -27,6 +27,7 @@ class Evaluator:
 
     def __init__(self, y: np.ndarray, p: np.ndarray):
         order = np.argsort(-p, kind="stable")
+        self.order = order
         self.y, self.p = y[order].astype(float), np.clip(p[order], 1e-9, 1 - 1e-9)
         self.z = np.log(self.p / (1 - self.p))
         # Tied predictions must be counted together.
@@ -51,17 +52,25 @@ class Evaluator:
             "observed_to_expected": float(np.sum(w * self.y) / np.sum(w * self.p)),
         }
 
-    def with_intervals(self, samples: int, seed: int) -> dict[str, float]:
-        """Point estimates plus 95% intervals as <metric>_low and <metric>_high."""
+    def bootstrap(self, samples: int, seed: int) -> dict[str, np.ndarray]:
+        """Metrics on resampled loans. The same seed gives two models the same resamples,
+        so their draws can be subtracted to compare them loan for loan."""
         rng = np.random.default_rng(seed)
         n = len(self.y)
-        draws = [self.metrics(np.bincount(rng.integers(0, n, n), minlength=n).astype(float))
-                 for _ in range(samples)]
-        result = self.metrics()
-        for name in METRICS:
-            low, high = np.nanpercentile([d[name] for d in draws], [2.5, 97.5])
-            result |= {f"{name}_low": float(low), f"{name}_high": float(high)}
-        return result
+        draws = [
+            self.metrics(np.bincount(rng.integers(0, n, n), minlength=n)[self.order].astype(float))
+            for _ in range(samples)
+        ]
+        return {name: np.array([d[name] for d in draws]) for name in METRICS}
+
+
+def with_intervals(point: dict[str, float], draws: dict[str, np.ndarray]) -> dict[str, float]:
+    """Point estimates plus 95% intervals as <metric>_low and <metric>_high."""
+    result = dict(point)
+    for name in point:
+        low, high = np.nanpercentile(draws[name], [2.5, 97.5])
+        result |= {f"{name}_low": float(low), f"{name}_high": float(high)}
+    return result
 
 
 def calibration_curve(y: np.ndarray, p: np.ndarray, groups: int = 10) -> list[tuple[float, float]]:
