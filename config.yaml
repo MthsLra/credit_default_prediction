@@ -7,6 +7,31 @@ data:
 
 splits:
   holdout_from: 2022       # reports hide outcomes from this year on until the final test
+  test_years: [2005, 2021] # first and last year of the rolling tests, inclusive
+
+scorecard:
+  # Direction of risk as the value rises: 1 = riskier, -1 = safer, 0 = no assumption.
+  numeric:
+    credit_score: -1
+    ltv: 1
+    cltv: 1
+    dti: 1
+    mi_pct: 1
+    orig_upb: 0
+    term_months: 1
+    units: 1
+  max_bins: 7
+  min_bin_share: 0.02
+  min_bin_defaults: 20
+  min_information_value: 0.02
+  base_score: 600          # score given when the odds of not defaulting are base_odds to 1
+  base_odds: 50
+  points_to_double_odds: 20
+
+evaluation:
+  bootstrap_samples: 200
+  workers: 4               # test years run at the same time
+  seed: 7
 
 # The only columns a model may use. All are fixed when the loan is made.
 features:
