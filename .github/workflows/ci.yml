@@ -21,3 +21,4 @@ jobs:
           python -m credit.synthetic --out data/synthetic/raw --first-year 2000
           python -m credit.pipeline --raw data/synthetic/raw --work data/synthetic
           python -m credit.backtest --table data/synthetic/model_table.parquet --reports data/synthetic/reports --private data/synthetic/reports --test-years 2007 2008 --no-tracking
+          python -m credit.analysis --predictions data/synthetic/reports/predictions --perf data/synthetic/perf --reports data/synthetic/reports

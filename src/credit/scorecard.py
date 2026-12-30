@@ -155,10 +155,12 @@ class Scorecard:
         return self
 
     def predict(self, data: Data) -> np.ndarray:
-        total = self.intercept + sum(
-            w * self.binnings[n].transform(data[n]) for n, w in self.weights.items()
-        )
-        return 1 / (1 + np.exp(-total))
+        return 1 / (1 + np.exp(-sum(self.contributions(data).values())))
+
+    def contributions(self, data: Data) -> dict[str, np.ndarray]:
+        """Each input's push on the log-odds. With "baseline", they add up to the prediction."""
+        pushes = {n: w * self.binnings[n].transform(data[n]) for n, w in self.weights.items()}
+        return {**pushes, "baseline": np.full(len(data), self.intercept)}
 
     @property
     def _scaling(self) -> tuple[float, float]:

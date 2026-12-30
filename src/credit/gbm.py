@@ -77,8 +77,11 @@ class Gbm:
                 valid_sets=[validation_set],
                 callbacks=[lgb.early_stopping(self.settings["stop_after_no_gain"], verbose=False)],
             )
-            tried.append((model.best_score["valid_0"]["auc"], model.best_iteration, chosen))
-        auc, trees, chosen = max(tried, key=lambda t: t[0])
+            tried.append((model.best_score["valid_0"]["auc"], model.best_iteration, chosen, model))
+        auc, trees, chosen, best = max(tried, key=lambda t: t[0])
+        # Kept for calibration, which needs predictions on loans the model was not fitted to.
+        self.early = Gbm.__new__(Gbm)
+        self.early.__dict__ = {**self.__dict__, "model": best}
         return {**chosen, "trees": trees, "validation_year": validation_year,
                 "validation_auc": float(auc)}
 
@@ -91,6 +94,13 @@ class Gbm:
 
     def predict(self, data: Data) -> np.ndarray:
         return self.model.predict(self._matrix(data), num_threads=self.threads)
+
+    def contributions(self, data: Data) -> dict[str, np.ndarray]:
+        """Exact SHAP values in log-odds. With "baseline", they add up to the prediction."""
+        values = self.model.predict(
+            self._matrix(data), pred_contrib=True, num_threads=self.threads
+        )
+        return dict(zip([*self.features, "baseline"], values.T))
 
     def importance(self) -> dict[str, float]:
         """Share of the total training gain that comes from each feature."""

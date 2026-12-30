@@ -2,7 +2,7 @@
 
 Predicts which mortgages will fall 90 or more days behind within two years, and tests the model the way a bank would: on later years, with calibrated probabilities, explanations and drift monitoring.
 
-**Status:** the data pipeline, a baseline scorecard and a LightGBM model are done, using a sample of 1.375 million loans. Calibration and explanations come next. See [PLAN.md](PLAN.md) for the full plan.
+**Status:** the data pipeline, both models, calibration, approval cutoffs and explanations are done, using a sample of 1.375 million loans. Drift monitoring comes next. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Results so far
 Both models are tested on each origination year from 2005 to 2021. Each test trains only on loans whose two-year outcome was already known when that year began.
@@ -23,7 +23,30 @@ LightGBM builds many small decision trees, one after another, with each new tree
 - **LightGBM ranks loans better on average.** Its AUC is 0.016 higher (95% interval 0.014 to 0.018), and clearly higher in 12 of the 17 years.
 - **Most of the gain comes from 2010 to 2015.** Up to a third of loans in those years came from a government scheme for borrowers with little or no home equity. The scorecard had seen few or none of them, and LightGBM ranked them better.
 - **Since 2016 the two are nearly tied.** The average gain is 0.003.
-- **Its probabilities are no better.** The Brier score, which measures probability errors, is slightly worse, so calibration is the next step.
+- **Its probabilities are no better.** The Brier score, which measures probability errors, is slightly worse.
+
+## Can the probabilities be corrected?
+Not reliably. Three standard corrections (a level shift, Platt scaling and isotonic regression) were fitted on the latest year whose outcomes were known, then tested on the next loans. **All three made the average error in the predicted default rate worse.**
+
+![Predicted and actual default rates with each correction](reports/calibration_methods.png)
+
+Outcomes take two years to arrive, so the latest known year is about three years old. The corrections carried the 2008 crisis into 2010 and 2011, when it was already over. The models are therefore left uncorrected, and drift needs to be watched directly. If loans in forbearance don't count as defaults, the corrections do help on average.
+
+## Is the model useful for approvals?
+- **It finds risky loans.** Refusing the riskiest 10% would have avoided 43% of defaults with LightGBM and 40% with the scorecard, averaged over the 17 years.
+- **It matters most when losses are high.** Suppose a loan earns 1% if repaid and loses 25% on default, as in 2006 and 2007. For 2007 loans, LightGBM's cutoff approves 93% and cuts the overall loss from 0.43% to 0.17% of the money lent.
+- **At average losses it adds nothing.** A default has cost about 10% of the loan on average. At that level, approving everyone does just as well, because these loans had already passed a lender's checks.
+
+The 1% margin is an assumption. The loss figures come from the dataset, and only 28% of defaults since 1999 have a recorded loss so far.
+
+## Why did a loan get its score?
+SHAP values split each LightGBM prediction into the push from each input. The scorecard's points give the same kind of breakdown. This compares two invented borrowers:
+
+![Reasons behind two example predictions](reports/explanation_examples.png)
+
+Credit score matters most in both models. Among the 10% of loans LightGBM rates riskiest, the models agree on the main reason about 80% of the time.
+
+Results by region, purpose, first-time buyer status and credit score are in [segments.csv](reports/segments.csv). Allowing for each year's overall level, both models predict too many defaults for credit scores below 620 and for the Midwest.
 
 ## Run it
 Requires Python 3.12.
@@ -41,6 +64,8 @@ python -m credit.synthetic --out data/synthetic/raw --first-year 2000
 python -m credit.pipeline --raw data/synthetic/raw --work data/synthetic
 python -m credit.backtest --table data/synthetic/model_table.parquet \
   --reports data/synthetic/reports --private data/synthetic/reports --test-years 2007 2008 --no-tracking
+python -m credit.analysis --predictions data/synthetic/reports/predictions \
+  --perf data/synthetic/perf --reports data/synthetic/reports
 ```
 
 ## Use the real data
@@ -48,7 +73,7 @@ The data can't be included here because Freddie Mac's terms prohibit redistribut
 
 1. Register for free and find the sample files through the [dataset page](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset).
 2. Put the `sample_YYYY.zip` files in `data/raw/` without unzipping them.
-3. Run `python -m credit.pipeline` to build the modelling table, then `python -m credit.backtest` to run the yearly tests.
+3. Run `python -m credit.pipeline` to build the modelling table, then `python -m credit.backtest` to run the yearly tests (about 5 minutes on an M1 Mac) and `python -m credit.analysis` for the rest.
 
 Results go to `reports/`. Everything under `data/` stays out of Git, including the scorecard's points tables.
 

@@ -1,0 +1,307 @@
+test_year,model,reason,average_push
+2005,scorecard,Credit score,1.0458
+2005,scorecard,Home equity,0.3199
+2005,scorecard,Debt-to-income,0.14896
+2005,scorecard,Number of borrowers,0.37257
+2005,scorecard,Loan amount,0.3276
+2005,scorecard,Loan term,0.19331
+2005,scorecard,Sales channel,0.30392
+2005,scorecard,Property,0.08653
+2005,scorecard,Loan purpose,0.0
+2005,lightgbm,Credit score,0.81262
+2005,lightgbm,Home equity,0.36207
+2005,lightgbm,Debt-to-income,0.19017
+2005,lightgbm,Number of borrowers,0.34675
+2005,lightgbm,Loan amount,0.23363
+2005,lightgbm,Loan term,0.13209
+2005,lightgbm,Sales channel,0.10748
+2005,lightgbm,Property,0.05591
+2005,lightgbm,Loan purpose,0.09251
+2006,scorecard,Credit score,1.05
+2006,scorecard,Home equity,0.28584
+2006,scorecard,Debt-to-income,0.14908
+2006,scorecard,Number of borrowers,0.37764
+2006,scorecard,Loan amount,0.38223
+2006,scorecard,Loan term,0.19013
+2006,scorecard,Sales channel,0.28787
+2006,scorecard,Property,0.1041
+2006,scorecard,Loan purpose,0.0
+2006,lightgbm,Credit score,0.80462
+2006,lightgbm,Home equity,0.26936
+2006,lightgbm,Debt-to-income,0.12024
+2006,lightgbm,Number of borrowers,0.32416
+2006,lightgbm,Loan amount,0.18523
+2006,lightgbm,Loan term,0.13772
+2006,lightgbm,Sales channel,0.11618
+2006,lightgbm,Property,0.05336
+2006,lightgbm,Loan purpose,0.04837
+2007,scorecard,Credit score,1.03969
+2007,scorecard,Home equity,0.30548
+2007,scorecard,Debt-to-income,0.14507
+2007,scorecard,Number of borrowers,0.41027
+2007,scorecard,Loan amount,0.34515
+2007,scorecard,Loan term,0.20336
+2007,scorecard,Sales channel,0.29365
+2007,scorecard,Property,0.09733
+2007,scorecard,Loan purpose,0.0
+2007,lightgbm,Credit score,0.85139
+2007,lightgbm,Home equity,0.35165
+2007,lightgbm,Debt-to-income,0.16729
+2007,lightgbm,Number of borrowers,0.38179
+2007,lightgbm,Loan amount,0.18198
+2007,lightgbm,Loan term,0.14604
+2007,lightgbm,Sales channel,0.12433
+2007,lightgbm,Property,0.076
+2007,lightgbm,Loan purpose,0.06677
+2008,scorecard,Credit score,1.1014
+2008,scorecard,Home equity,0.30112
+2008,scorecard,Debt-to-income,0.11824
+2008,scorecard,Number of borrowers,0.44105
+2008,scorecard,Loan amount,0.28722
+2008,scorecard,Loan term,0.1931
+2008,scorecard,Sales channel,0.20478
+2008,scorecard,Property,0.0992
+2008,scorecard,Loan purpose,0.0
+2008,lightgbm,Credit score,0.75422
+2008,lightgbm,Home equity,0.33139
+2008,lightgbm,Debt-to-income,0.14605
+2008,lightgbm,Number of borrowers,0.40221
+2008,lightgbm,Loan amount,0.13403
+2008,lightgbm,Loan term,0.13306
+2008,lightgbm,Sales channel,0.10969
+2008,lightgbm,Property,0.07674
+2008,lightgbm,Loan purpose,0.07664
+2009,scorecard,Credit score,1.22689
+2009,scorecard,Home equity,0.31012
+2009,scorecard,Debt-to-income,0.15452
+2009,scorecard,Number of borrowers,0.43563
+2009,scorecard,Loan amount,0.14243
+2009,scorecard,Loan term,0.20663
+2009,scorecard,Sales channel,0.18144
+2009,scorecard,Property,0.11173
+2009,scorecard,Loan purpose,0.0
+2009,lightgbm,Credit score,0.68793
+2009,lightgbm,Home equity,0.20323
+2009,lightgbm,Debt-to-income,0.10025
+2009,lightgbm,Number of borrowers,0.32276
+2009,lightgbm,Loan amount,0.03693
+2009,lightgbm,Loan term,0.09154
+2009,lightgbm,Sales channel,0.06259
+2009,lightgbm,Property,0.01022
+2009,lightgbm,Loan purpose,0.03204
+2010,scorecard,Credit score,1.22252
+2010,scorecard,Home equity,0.37982
+2010,scorecard,Debt-to-income,0.14184
+2010,scorecard,Number of borrowers,0.46348
+2010,scorecard,Loan amount,0.19194
+2010,scorecard,Loan term,0.2623
+2010,scorecard,Sales channel,0.16849
+2010,scorecard,Property,0.0
+2010,scorecard,Loan purpose,0.0665
+2010,lightgbm,Credit score,0.75462
+2010,lightgbm,Home equity,0.47436
+2010,lightgbm,Debt-to-income,0.17903
+2010,lightgbm,Number of borrowers,0.41718
+2010,lightgbm,Loan amount,0.18811
+2010,lightgbm,Loan term,0.23035
+2010,lightgbm,Sales channel,0.09946
+2010,lightgbm,Property,0.06891
+2010,lightgbm,Loan purpose,0.13872
+2011,scorecard,Credit score,1.07991
+2011,scorecard,Home equity,0.37901
+2011,scorecard,Debt-to-income,0.15732
+2011,scorecard,Number of borrowers,0.50102
+2011,scorecard,Loan amount,0.27232
+2011,scorecard,Loan term,0.32752
+2011,scorecard,Sales channel,0.45676
+2011,scorecard,Property,0.0
+2011,scorecard,Loan purpose,0.0
+2011,lightgbm,Credit score,0.69029
+2011,lightgbm,Home equity,0.48434
+2011,lightgbm,Debt-to-income,0.21058
+2011,lightgbm,Number of borrowers,0.41853
+2011,lightgbm,Loan amount,0.1862
+2011,lightgbm,Loan term,0.31393
+2011,lightgbm,Sales channel,0.29946
+2011,lightgbm,Property,0.06666
+2011,lightgbm,Loan purpose,0.13843
+2012,scorecard,Credit score,1.08258
+2012,scorecard,Home equity,0.39963
+2012,scorecard,Debt-to-income,0.18072
+2012,scorecard,Number of borrowers,0.50673
+2012,scorecard,Loan amount,0.25355
+2012,scorecard,Loan term,0.31036
+2012,scorecard,Sales channel,0.24453
+2012,scorecard,Property,0.0
+2012,scorecard,Loan purpose,0.0
+2012,lightgbm,Credit score,0.71626
+2012,lightgbm,Home equity,0.61129
+2012,lightgbm,Debt-to-income,0.25336
+2012,lightgbm,Number of borrowers,0.42823
+2012,lightgbm,Loan amount,0.15094
+2012,lightgbm,Loan term,0.31519
+2012,lightgbm,Sales channel,0.19816
+2012,lightgbm,Property,0.09402
+2012,lightgbm,Loan purpose,0.12253
+2013,scorecard,Credit score,0.99405
+2013,scorecard,Home equity,0.39457
+2013,scorecard,Debt-to-income,0.18032
+2013,scorecard,Number of borrowers,0.49637
+2013,scorecard,Loan amount,0.25408
+2013,scorecard,Loan term,0.28413
+2013,scorecard,Sales channel,0.17674
+2013,scorecard,Property,0.0
+2013,scorecard,Loan purpose,0.0
+2013,lightgbm,Credit score,0.66331
+2013,lightgbm,Home equity,0.44627
+2013,lightgbm,Debt-to-income,0.24191
+2013,lightgbm,Number of borrowers,0.38812
+2013,lightgbm,Loan amount,0.08884
+2013,lightgbm,Loan term,0.25479
+2013,lightgbm,Sales channel,0.09523
+2013,lightgbm,Property,0.04962
+2013,lightgbm,Loan purpose,0.07537
+2014,scorecard,Credit score,0.93998
+2014,scorecard,Home equity,0.36689
+2014,scorecard,Debt-to-income,0.18933
+2014,scorecard,Number of borrowers,0.48877
+2014,scorecard,Loan amount,0.25008
+2014,scorecard,Loan term,0.26486
+2014,scorecard,Sales channel,0.17525
+2014,scorecard,Property,0.0
+2014,scorecard,Loan purpose,0.0
+2014,lightgbm,Credit score,0.64195
+2014,lightgbm,Home equity,0.38624
+2014,lightgbm,Debt-to-income,0.20558
+2014,lightgbm,Number of borrowers,0.37972
+2014,lightgbm,Loan amount,0.07415
+2014,lightgbm,Loan term,0.23982
+2014,lightgbm,Sales channel,0.07698
+2014,lightgbm,Property,0.0387
+2014,lightgbm,Loan purpose,0.08986
+2015,scorecard,Credit score,0.90368
+2015,scorecard,Home equity,0.37622
+2015,scorecard,Debt-to-income,0.21119
+2015,scorecard,Number of borrowers,0.48488
+2015,scorecard,Loan amount,0.24955
+2015,scorecard,Loan term,0.27924
+2015,scorecard,Sales channel,0.16251
+2015,scorecard,Property,0.0
+2015,scorecard,Loan purpose,0.06144
+2015,lightgbm,Credit score,0.50778
+2015,lightgbm,Home equity,0.21957
+2015,lightgbm,Debt-to-income,0.10243
+2015,lightgbm,Number of borrowers,0.22248
+2015,lightgbm,Loan amount,0.03909
+2015,lightgbm,Loan term,0.14792
+2015,lightgbm,Sales channel,0.02495
+2015,lightgbm,Property,0.00693
+2015,lightgbm,Loan purpose,0.02356
+2016,scorecard,Credit score,0.89054
+2016,scorecard,Home equity,0.35039
+2016,scorecard,Debt-to-income,0.2424
+2016,scorecard,Number of borrowers,0.46068
+2016,scorecard,Loan amount,0.0
+2016,scorecard,Loan term,0.30983
+2016,scorecard,Sales channel,0.15893
+2016,scorecard,Property,0.0
+2016,scorecard,Loan purpose,0.01907
+2016,lightgbm,Credit score,0.61934
+2016,lightgbm,Home equity,0.30754
+2016,lightgbm,Debt-to-income,0.18523
+2016,lightgbm,Number of borrowers,0.34808
+2016,lightgbm,Loan amount,0.06287
+2016,lightgbm,Loan term,0.24066
+2016,lightgbm,Sales channel,0.05832
+2016,lightgbm,Property,0.02653
+2016,lightgbm,Loan purpose,0.07365
+2017,scorecard,Credit score,0.84868
+2017,scorecard,Home equity,0.37626
+2017,scorecard,Debt-to-income,0.22597
+2017,scorecard,Number of borrowers,0.44769
+2017,scorecard,Loan amount,0.0
+2017,scorecard,Loan term,0.26804
+2017,scorecard,Sales channel,0.16624
+2017,scorecard,Property,0.0
+2017,scorecard,Loan purpose,0.07687
+2017,lightgbm,Credit score,0.63566
+2017,lightgbm,Home equity,0.32088
+2017,lightgbm,Debt-to-income,0.18859
+2017,lightgbm,Number of borrowers,0.37759
+2017,lightgbm,Loan amount,0.05851
+2017,lightgbm,Loan term,0.23395
+2017,lightgbm,Sales channel,0.07741
+2017,lightgbm,Property,0.03118
+2017,lightgbm,Loan purpose,0.09975
+2018,scorecard,Credit score,0.86004
+2018,scorecard,Home equity,0.35394
+2018,scorecard,Debt-to-income,0.24034
+2018,scorecard,Number of borrowers,0.45221
+2018,scorecard,Loan amount,0.0
+2018,scorecard,Loan term,0.24688
+2018,scorecard,Sales channel,0.18427
+2018,scorecard,Property,0.0
+2018,scorecard,Loan purpose,0.0
+2018,lightgbm,Credit score,0.52826
+2018,lightgbm,Home equity,0.22813
+2018,lightgbm,Debt-to-income,0.11774
+2018,lightgbm,Number of borrowers,0.24792
+2018,lightgbm,Loan amount,0.02924
+2018,lightgbm,Loan term,0.13705
+2018,lightgbm,Sales channel,0.03964
+2018,lightgbm,Property,0.00996
+2018,lightgbm,Loan purpose,0.03664
+2019,scorecard,Credit score,0.85563
+2019,scorecard,Home equity,0.34202
+2019,scorecard,Debt-to-income,0.23945
+2019,scorecard,Number of borrowers,0.44972
+2019,scorecard,Loan amount,0.0
+2019,scorecard,Loan term,0.24115
+2019,scorecard,Sales channel,0.18449
+2019,scorecard,Property,0.0
+2019,scorecard,Loan purpose,0.0
+2019,lightgbm,Credit score,0.55093
+2019,lightgbm,Home equity,0.25612
+2019,lightgbm,Debt-to-income,0.12579
+2019,lightgbm,Number of borrowers,0.25672
+2019,lightgbm,Loan amount,0.0351
+2019,lightgbm,Loan term,0.14001
+2019,lightgbm,Sales channel,0.05917
+2019,lightgbm,Property,0.00654
+2019,lightgbm,Loan purpose,0.04221
+2020,scorecard,Credit score,0.94243
+2020,scorecard,Home equity,0.34814
+2020,scorecard,Debt-to-income,0.25927
+2020,scorecard,Number of borrowers,0.44944
+2020,scorecard,Loan amount,0.0
+2020,scorecard,Loan term,0.27043
+2020,scorecard,Sales channel,0.16757
+2020,scorecard,Property,0.0
+2020,scorecard,Loan purpose,0.0
+2020,lightgbm,Credit score,0.58805
+2020,lightgbm,Home equity,0.26119
+2020,lightgbm,Debt-to-income,0.15985
+2020,lightgbm,Number of borrowers,0.30943
+2020,lightgbm,Loan amount,0.03514
+2020,lightgbm,Loan term,0.16492
+2020,lightgbm,Sales channel,0.07295
+2020,lightgbm,Property,0.00936
+2020,lightgbm,Loan purpose,0.05612
+2021,scorecard,Credit score,0.88076
+2021,scorecard,Home equity,0.36483
+2021,scorecard,Debt-to-income,0.26826
+2021,scorecard,Number of borrowers,0.43523
+2021,scorecard,Loan amount,0.0
+2021,scorecard,Loan term,0.25443
+2021,scorecard,Sales channel,0.1209
+2021,scorecard,Property,0.0
+2021,scorecard,Loan purpose,0.0
+2021,lightgbm,Credit score,0.5874
+2021,lightgbm,Home equity,0.26827
+2021,lightgbm,Debt-to-income,0.17999
+2021,lightgbm,Number of borrowers,0.31859
+2021,lightgbm,Loan amount,0.04657
+2021,lightgbm,Loan term,0.17316
+2021,lightgbm,Sales channel,0.04584
+2021,lightgbm,Property,0.01027
+2021,lightgbm,Loan purpose,0.05159

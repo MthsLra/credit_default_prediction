@@ -1,0 +1,33 @@
+kind,group,model,loans,defaults,expected,average_auc,years_with_auc,actual_to_expected
+Credit score,620-679,lightgbm,80155,3957.0,4332.40636,0.65342,17,0.91335
+Credit score,620-679,scorecard,80155,3957.0,4354.03392,0.64362,17,0.90881
+Credit score,680-739,lightgbm,231530,5104.0,4597.16976,0.71221,17,1.11025
+Credit score,680-739,scorecard,231530,5104.0,4840.63567,0.68409,17,1.05441
+Credit score,740 and above,lightgbm,520519,3433.0,3253.8953,0.75635,17,1.05504
+Credit score,740 and above,scorecard,520519,3433.0,3043.97182,0.7273,17,1.1278
+Credit score,Below 620,lightgbm,10992,997.0,1301.53945,0.65189,9,0.76602
+Credit score,Below 620,scorecard,10992,997.0,1249.64691,0.64002,9,0.79783
+Credit score,Unknown,lightgbm,230,6.0,11.98914,,0,0.50045
+Credit score,Unknown,scorecard,230,6.0,8.71167,,0,0.68873
+First-time buyer,First-time buyer,lightgbm,110095,2433.0,2541.20315,0.77945,13,0.95742
+First-time buyer,First-time buyer,scorecard,110095,2433.0,2924.6256,0.76614,13,0.8319
+First-time buyer,Not a first-time buyer,lightgbm,733270,11064.0,10954.77676,0.80152,17,1.00997
+First-time buyer,Not a first-time buyer,scorecard,733270,11064.0,10571.46416,0.78609,17,1.04659
+First-time buyer,Unknown,lightgbm,61,0.0,1.02009,,0,0.0
+First-time buyer,Unknown,scorecard,61,0.0,0.91024,,0,0.0
+Purpose,Cash-out refinance,lightgbm,205850,3886.0,3660.10277,0.76893,16,1.06172
+Purpose,Cash-out refinance,scorecard,205850,3886.0,3350.17042,0.75901,16,1.15994
+Purpose,Purchase,lightgbm,329664,5582.0,6218.60526,0.7949,16,0.89763
+Purpose,Purchase,scorecard,329664,5582.0,6722.73663,0.7846,16,0.83032
+Purpose,"Refinance, no cash out",lightgbm,307912,4029.0,3618.29198,0.80323,17,1.11351
+Purpose,"Refinance, no cash out",scorecard,307912,4029.0,3424.09295,0.78911,17,1.17666
+Region,Midwest,lightgbm,207497,2804.0,3290.32092,0.81626,17,0.8522
+Region,Midwest,scorecard,207497,2804.0,3361.98685,0.80573,17,0.83403
+Region,Northeast,lightgbm,122405,1986.0,1882.76523,0.80676,17,1.05483
+Region,Northeast,scorecard,122405,1986.0,1878.33146,0.79037,17,1.05732
+Region,Other,lightgbm,1177,25.0,26.93667,,0,0.9281
+Region,Other,scorecard,1177,25.0,26.18296,,0,0.95482
+Region,South,lightgbm,276065,5144.0,5012.3808,0.7945,17,1.02626
+Region,South,scorecard,276065,5144.0,5096.55044,0.77874,17,1.00931
+Region,West,lightgbm,236282,3538.0,3284.59638,0.7977,17,1.07715
+Region,West,scorecard,236282,3538.0,3133.94828,0.77489,17,1.12893

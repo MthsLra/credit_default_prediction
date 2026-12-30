@@ -13,14 +13,16 @@ from pathlib import Path
 
 import matplotlib
 import numpy as np
+import pandas as pd
 import yaml
 from threadpoolctl import threadpool_limits
 
+from credit.calibrate import calibrated_predictions
 from credit.evaluate import Evaluator, calibration_curve, with_intervals
 from credit.gbm import Gbm
 from credit.pipeline import ROOT
 from credit.scorecard import Scorecard
-from credit.splits import load, time_split
+from credit.splits import Data, load, time_split
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -41,7 +43,38 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         )
 
 
-def evaluate_year(table: Path, config: dict, year: int) -> dict:
+def example_loans(config: dict) -> Data:
+    loans = config["example_loans"]
+    numeric = config["scorecard"]["numeric"]
+    return Data({"defaulted": np.zeros(len(loans))} | {
+        f: np.array([x[f] for x in loans.values()], dtype=float if f in numeric else str)
+        for f in config["features"]
+    })
+
+
+def contribution_columns(models: dict, data: Data) -> dict[str, np.ndarray]:
+    return {f"push_{name}_{feature}": values.astype(np.float32)
+            for name in ("scorecard", "lightgbm")
+            for feature, values in models[name].contributions(data).items()}
+
+
+def save_predictions(folder: Path, config: dict, year: int, train: Data, test: Data,
+                     models: dict, predictions: dict) -> None:
+    """Loan-level output for credit.analysis. It stays on this machine."""
+    folder.mkdir(parents=True, exist_ok=True)
+    columns = {**test.columns, **{f"p_{name}": p for name, p in predictions.items()}}
+    columns |= calibrated_predictions(models, train, test, config)
+    columns |= contribution_columns(models, test)
+    pd.DataFrame(columns).to_parquet(folder / f"{year}.parquet")
+    if year == config["splits"]["test_years"][1]:
+        examples = example_loans(config)
+        columns = {"name": list(config["example_loans"]), **examples.columns}
+        columns |= {f"p_{n}": models[n].predict(examples) for n in ("scorecard", "lightgbm")}
+        columns |= contribution_columns(models, examples)
+        pd.DataFrame(columns).to_parquet(folder / "examples.parquet")
+
+
+def evaluate_year(table: Path, predictions_folder: Path, config: dict, year: int) -> dict:
     data = load(table, config)
     settings = config["evaluation"]
     train, test = time_split(data, year)
@@ -53,6 +86,7 @@ def evaluate_year(table: Path, config: dict, year: int) -> dict:
     with_rate = Gbm(config, use_rate=True, threads=threads).fit(train, gbm.chosen)
     models = {"scorecard": scorecard, "lightgbm": gbm, "lightgbm_with_rate": with_rate}
     predictions = {name: m.predict(test) for name, m in models.items()}
+    save_predictions(predictions_folder, config, year, train, test, models, predictions)
 
     # The simplest rival: rank loans by credit score alone, with no model.
     score = test["credit_score"]
@@ -136,11 +170,12 @@ def run(table: Path, reports: Path, private: Path, config: dict, tracking: bool 
     years = range(first, last + 1)
     workers = min(config["evaluation"]["workers"], len(years))
     outputs = {}
+    evaluate = partial(evaluate_year, table, private / "predictions", config)
     # Threads are capped so the workers do not compete for the same cores. "spawn" gives each
     # worker a clean start, because OpenMP is unsafe in forked processes.
     with ProcessPoolExecutor(workers, mp_context=get_context("spawn"),
                              initializer=threadpool_limits, initargs=(1,)) as pool:
-        for year, done in zip(years, pool.map(partial(evaluate_year, table, config), years)):
+        for year, done in zip(years, pool.map(evaluate, years)):
             outputs[year] = done
             write_csv(private / f"scorecard_points_{year}.csv", done["points"])
             old, new = done["results"][:2]

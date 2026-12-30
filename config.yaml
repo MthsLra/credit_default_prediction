@@ -37,6 +37,24 @@ gbm:
     min_data_in_leaf: [200, 2000]
   seed: 7
 
+decision:
+  # Money per loan, as a share of the amount lent. The margin is an assumption. The losses come
+  # from this dataset: about 0.10 on average per default, and 0.25 to 0.30 for 2006 and 2007.
+  margin: 0.01             # earned over two years when a loan does not default
+  loss: 0.10               # lost when it does
+  margins_to_try: [0.005, 0.01, 0.02]
+  losses_to_try: [0.05, 0.10, 0.25]
+  share_refused: 0.10      # for comparing models at the same approval rate
+
+# Invented borrowers, used to show what an explanation looks like.
+example_loans:
+  Lower risk: {credit_score: 775, ltv: 65, cltv: 65, dti: 28, mi_pct: 0, orig_upb: 250000,
+    term_months: 360, units: 1, multiple_borrowers: 1, first_time_buyer: 0, occupancy: P,
+    purpose: P, channel: R, property_type: SF, relief_refinance: 0}
+  Higher risk: {credit_score: 645, ltv: 95, cltv: 95, dti: 46, mi_pct: 30, orig_upb: 250000,
+    term_months: 360, units: 1, multiple_borrowers: 0, first_time_buyer: 1, occupancy: P,
+    purpose: P, channel: R, property_type: SF, relief_refinance: 0}
+
 evaluation:
   bootstrap_samples: 200
   workers: 4               # test years run at the same time

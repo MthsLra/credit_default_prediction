@@ -31,7 +31,7 @@ def load(table: Path, config: dict) -> Data:
     if unknown:
         raise ValueError(f"Not on the approved feature list: {sorted(unknown)}")
     selected = (
-        ["vintage", "window_end", "defaulted", "forbearance_at_default"]
+        ["loan_id", "state", "vintage", "window_end", "defaulted", "forbearance_at_default"]
         + [f"{c}::DOUBLE AS {c}" for c in numeric]
         + [f"coalesce({c}::VARCHAR, 'missing') AS {c}" for c in categorical]
         # Only for the side comparison: the loan's rate relative to similar loans that month.
