@@ -1,0 +1,5 @@
+test_year,model,share_refused,defaults_avoided
+2022,scorecard,0.1,0.37528
+2022,lightgbm,0.1,0.35843
+2023,scorecard,0.1,0.37829
+2023,lightgbm,0.1,0.39657

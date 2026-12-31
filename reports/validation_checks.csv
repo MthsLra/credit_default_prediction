@@ -1,0 +1,8 @@
+check,compared,finding,passed
+Labels recomputed from the raw files,1375000,0 differ,True
+Rolling tests: metrics recomputed with scikit-learn,170,largest gap 0.000005,True
+Rolling tests: training used only outcomes known at the time,17,all years correct,True
+Final test: metrics recomputed with scikit-learn,20,largest gap 0.000005,True
+Final test: training used only outcomes known at the time,2,all years correct,True
+Scorecard probabilities rebuilt from the 2021 points table,49907,largest relative gap 0.8% (points are rounded to 0.1),True
+No loan IDs in the published files,23,none,True

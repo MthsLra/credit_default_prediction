@@ -1,0 +1,16 @@
+test_year,model,rule,value,passed
+2022,scorecard,AUC at least 0.70,0.77627,True
+2022,scorecard,AUC above credit score alone,0.01273,True
+2022,scorecard,Actual / expected between 0.5 and 2,1.18308,True
+2022,lightgbm,AUC at least 0.70,0.77849,True
+2022,lightgbm,AUC above credit score alone,0.01495,True
+2022,lightgbm,Actual / expected between 0.5 and 2,0.98402,True
+2023,scorecard,AUC at least 0.70,0.78721,True
+2023,scorecard,AUC above credit score alone,0.02894,True
+2023,scorecard,Actual / expected between 0.5 and 2,1.0333,True
+2023,lightgbm,AUC at least 0.70,0.79092,True
+2023,lightgbm,AUC above credit score alone,0.03266,True
+2023,lightgbm,Actual / expected between 0.5 and 2,0.81515,True
+2022,lightgbm,AUC not clearly below the scorecard,0.00222,True
+2023,lightgbm,AUC not clearly below the scorecard,0.00372,True
+average,lightgbm,AUC not clearly below the scorecard,0.00297,True

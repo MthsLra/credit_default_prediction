@@ -1,10 +1,26 @@
 # Mortgage default prediction
 
-Predicts which mortgages will fall 90 or more days behind within two years, and tests the model the way a bank would: on later years, with calibrated probabilities, explanations and drift monitoring.
+Predicts which mortgages will fall 90 or more days behind within two years, and tests the model the way a bank would: on later years, with checks on its probabilities, explanations and drift monitoring.
 
-**Status:** the data pipeline, both models, calibration, approval cutoffs, explanations, drift monitoring and a scoring API are done, using a sample of 1.375 million loans. The final test and validation report come next. See [PLAN.md](PLAN.md) for the full plan.
+**Main result:** on loans from 2022 and 2023, opened once at the end, both models ranked risk well (AUC 0.78 to 0.79). LightGBM showed no clear advantage over a simple scorecard, so a lender could reasonably choose the scorecard.
 
-## Results so far
+![Results by year, with the final test years shaded](reports/final_test.png)
+
+The [validation report](reports/validation_report.md) gives the full assessment, organized around OSFI Guideline E-23 on model risk. It uses a sample of 1.375 million US mortgages. [PLAN.md](PLAN.md) explains the design choices.
+
+## Final test
+The pass rules were written before the 2022 and 2023 results were opened. Both models passed all of them.
+
+| | Scorecard | LightGBM | Credit score alone |
+|---|---|---|---|
+| AUC, 2022 loans | 0.776 | 0.778 | 0.764 |
+| AUC, 2023 loans | 0.787 | 0.791 | 0.758 |
+| Predicted default rate, 2022 (actual 1.79%) | 1.51% | 1.82% | |
+| Predicted default rate, 2023 (actual 1.76%) | 1.70% | 2.16% | |
+
+LightGBM's average AUC gain was 0.003 (95% interval −0.0004 to 0.0069, which includes zero). The sections below cover the earlier tests on 2005 to 2021 loans, which guided the design.
+
+## Rolling tests, 2005 to 2021
 Both models are tested on each origination year from 2005 to 2021. Each test trains only on loans whose two-year outcome was already known when that year began.
 
 ![Scorecard results by year](reports/scorecard_by_year.png)
@@ -13,7 +29,7 @@ Both models are tested on each origination year from 2005 to 2021. Each test tra
 - **Neither model foresees crises.** For 2007 loans the scorecard predicted a 1.1% default rate, and 4.9% defaulted. For 2019 it predicted 0.9%, against 4.6%.
 - **The definition of default matters.** Most 2019 defaults were loans in forbearance, an agreed payment pause. Without them, the rate is 0.4%.
 
-Loans from 2022 on are held back for one final test. Full figures are in [reports/](reports/).
+Full figures are in [reports/](reports/).
 
 ## Why LightGBM?
 LightGBM builds many small decision trees, one after another, with each new tree correcting the errors left by the previous ones. The scorecard mostly adds up separate effects, such as so many points for the credit score and so many for the loan-to-value ratio. Trees can also learn combinations, such as a high loan-to-value ratio mattering more when the credit score is low. That often makes them more accurate on tabular data, but harder to explain. This part of the project asks whether the extra accuracy is worth the extra complexity. Both models are tested on the same loans, and LightGBM must follow common-sense rules, such as never raising the predicted risk because a credit score is higher. If the gain is small, the simpler scorecard may be the better choice for a bank.
@@ -119,10 +135,13 @@ The data can't be included here because Freddie Mac's terms prohibit redistribut
 
 1. Register for free and find the sample files through the [dataset page](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset).
 2. Put the `sample_YYYY.zip` files in `data/raw/` without unzipping them.
-3. Run `python -m credit.pipeline` to build the modelling table, then `python -m credit.backtest` to run the yearly tests (about 5 minutes on an M1 Mac) then `python -m credit.analysis` and `python -m credit.monitor` (about 2 minutes) for the rest.
+3. Run `python -m credit.pipeline` to build the modelling table, then `python -m credit.backtest` to run the yearly tests (about 5 minutes on an M1 Mac), then `python -m credit.analysis` and `python -m credit.monitor` (about 2 minutes) for the rest.
+
+4. Run `python -m credit.final_test --reproduce` to confirm the published final results, and `python -m validation.recheck` to recompute the key figures with separate code (about 4 minutes together).
 
 Results go to `reports/`. Everything under `data/` stays out of Git, including the scorecard's points tables.
 
 ## Limitations
+- Neither model foresees crises, and one person both built and reviewed them.
 - The loans are US mortgages, all of them approved. The data can't show how rejected applicants would have performed.
 - The user guide lists no race, sex or age fields, so a full fairness audit isn't possible.
