@@ -18,10 +18,10 @@ Predict which mortgages will fall seriously behind within two years, then test t
 ## Repo layout
 ```
 sql/            staging, labels, features, data checks
-src/credit/     schema.py  ingest.py  pipeline.py  synthetic.py  splits.py
-                scorecard.py  gbm.py  calibrate.py  evaluate.py  explain.py  monitor.py
+src/credit/     schema.py  ingest.py  pipeline.py  synthetic.py  splits.py  scorecard.py
+                gbm.py  backtest.py  evaluate.py  calibrate.py  decide.py  explain.py
+                analysis.py  monitor.py  registry.py  api.py
 src/validation/ separate checks that do not reuse the training code
-api/            FastAPI app and decision log
 tests/          unit tests on small invented loans
 reports/        validation report, model card, charts (aggregates only)
 config.yaml     dates, folds, constraints, thresholds, seeds

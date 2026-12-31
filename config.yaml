@@ -64,6 +64,10 @@ example_loans:
     term_months: 360, units: 1, multiple_borrowers: 0, first_time_buyer: 1, occupancy: P,
     purpose: P, channel: R, property_type: SF, relief_refinance: 0}
 
+serving:
+  model_name: mortgage-default
+  approved_alias: approved # the API serves the version that carries this label
+
 evaluation:
   bootstrap_samples: 200
   workers: 4               # test years run at the same time

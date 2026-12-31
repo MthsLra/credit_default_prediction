@@ -2,7 +2,7 @@
 
 Predicts which mortgages will fall 90 or more days behind within two years, and tests the model the way a bank would: on later years, with calibrated probabilities, explanations and drift monitoring.
 
-**Status:** the data pipeline, both models, calibration, approval cutoffs, explanations and drift monitoring are done, using a sample of 1.375 million loans. A scoring API comes next. See [PLAN.md](PLAN.md) for the full plan.
+**Status:** the data pipeline, both models, calibration, approval cutoffs, explanations, drift monitoring and a scoring API are done, using a sample of 1.375 million loans. The final test and validation report come next. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Results so far
 Both models are tested on each origination year from 2005 to 2021. Each test trains only on loans whose two-year outcome was already known when that year began.
@@ -83,6 +83,36 @@ python -m credit.analysis --predictions data/synthetic/reports/predictions \
 python -m credit.monitor --table data/synthetic/model_table.parquet \
   --predictions data/synthetic/reports/predictions --reports data/synthetic/reports
 ```
+
+## Score a loan
+The API serves the LightGBM model. It needs the real data first (see below), then:
+
+```bash
+python -m credit.registry --approve    # train, register and approve a version
+uvicorn --factory credit.api:create_app --host 127.0.0.1
+```
+
+Open <http://127.0.0.1:8000/docs> to try it in the browser with an invented loan. An answer looks like this:
+
+```json
+{
+  "request_id": "f37b9a0b-fc3e-4205-9177-95784fa9d3c8",
+  "default_probability": 0.149,
+  "main_reasons": [
+    {"reason": "Credit score", "push": 1.4834},
+    {"reason": "Home equity", "push": 0.7151},
+    {"reason": "Debt-to-income", "push": 0.4063}
+  ],
+  "outside_training_range": [],
+  "model_name": "mortgage-default",
+  "model_version": "1"
+}
+```
+
+- **Only an approved version is served.** Without `--approve`, a new version is registered but not used. Restart the API to pick up a newly approved one.
+- **Every decision is logged first.** `data/decisions.jsonl` records the time, a hash of the inputs, the probability, the reasons and the model version. If the log can't be written, no score is returned.
+- **Bad inputs are refused**, and values beyond anything seen in training are flagged.
+- **It has no login.** Keep it on your own machine. It is a demonstration, not a lending tool.
 
 ## Use the real data
 The data can't be included here because Freddie Mac's terms prohibit redistribution.

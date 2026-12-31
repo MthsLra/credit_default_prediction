@@ -5,7 +5,6 @@ Writes aggregate results to reports/ and the points tables to data/reports/, whi
 
 import argparse
 import csv
-import os
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from multiprocessing import get_context
@@ -21,6 +20,7 @@ from credit.calibrate import calibrated_predictions
 from credit.evaluate import Evaluator, calibration_curve, with_intervals
 from credit.gbm import Gbm
 from credit.pipeline import ROOT
+from credit.registry import connect
 from credit.scorecard import Scorecard
 from credit.splits import Data, load, time_split
 
@@ -141,11 +141,7 @@ def compare(gains: dict[int, dict]) -> list[dict]:
 
 def track(config: dict, outputs: dict[int, dict]) -> None:
     """Record every year and model in a local MLflow database."""
-    os.environ.setdefault("MLFLOW_DISABLE_TELEMETRY", "true")  # send nothing outside this machine
-    import mlflow
-
-    mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")
-    mlflow.set_experiment("rolling-tests")
+    mlflow = connect("rolling-tests")
     with mlflow.start_run(run_name="backtest"):
         mlflow.log_dict(config, "config.yaml")
         for year, done in outputs.items():

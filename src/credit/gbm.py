@@ -92,6 +92,31 @@ class Gbm:
         self.model = lgb.train(self._params(**tuned), self._dataset(train), self.chosen["trees"])
         return self
 
+    def to_metadata(self, train: Data) -> dict:
+        """Everything besides the trees that is needed to score a loan later."""
+        return {
+            "numeric": self.numeric, "categorical": self.categorical, "codes": self.codes,
+            "chosen": self.chosen,
+            "training_range": {
+                f: [float(np.nanmin(train[f])), float(np.nanmax(train[f]))] for f in self.numeric
+            },
+        }
+
+    @classmethod
+    def restore(cls, booster: lgb.Booster, metadata: dict, threads: int = 1) -> "Gbm":
+        model = cls.__new__(cls)
+        model.model, model.threads = booster, threads
+        model.codes, model.chosen = metadata["codes"], metadata["chosen"]
+        # The trees know columns only by position, and stored metadata may be reordered.
+        # The order therefore comes from the trees themselves.
+        model.features = booster.feature_name()
+        model.numeric = {f: metadata["numeric"][f] for f in model.features
+                         if f in metadata["numeric"]}
+        model.categorical = [f for f in model.features if f in metadata["categorical"]]
+        if [*model.numeric, *model.categorical] != model.features:
+            raise ValueError("The stored model and its metadata do not match")
+        return model
+
     def predict(self, data: Data) -> np.ndarray:
         return self.model.predict(self._matrix(data), num_threads=self.threads)
 
