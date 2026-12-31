@@ -46,6 +46,15 @@ decision:
   losses_to_try: [0.05, 0.10, 0.25]
   share_refused: 0.10      # for comparing models at the same approval rate
 
+# Alert limits, fixed before the monitoring was run on real loans and not tuned afterwards.
+monitoring:
+  psi_warning: 0.10        # common industry limits for the population stability index
+  psi_alarm: 0.25
+  ratio_warning: 1.5       # actual / expected defaults; the same limits apply upside down
+  ratio_alarm: 2.0
+  significance: 0.001      # ignore gaps that chance could explain
+  trailing_months: 3
+
 # Invented borrowers, used to show what an explanation looks like.
 example_loans:
   Lower risk: {credit_score: 775, ltv: 65, cltv: 65, dti: 28, mi_pct: 0, orig_upb: 250000,

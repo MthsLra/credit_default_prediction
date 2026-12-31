@@ -1,0 +1,35 @@
+year,model,actual_to_expected,final_level,score_psi,score_psi_level,inputs_in_alarm,most_changed_input,its_psi,early_default_alarm,alarm_direction,alarm_was_right,final_outcomes_known,months_earlier
+2005,scorecard,1.14006,ok,0.0189,ok,1,orig_upb,0.27804,,,,2008-01,
+2005,lightgbm,1.20413,ok,0.01874,ok,1,orig_upb,0.27804,,,,2008-01,
+2006,scorecard,1.93318,warning,0.01232,ok,3,term_months,0.33224,,,,2009-01,
+2006,lightgbm,1.95539,warning,0.02622,ok,3,term_months,0.33224,,,,2009-01,
+2007,scorecard,4.57822,alarm,0.03441,ok,2,term_months,0.36235,2008-06,more defaults,True,2010-01,19.0
+2007,lightgbm,4.24402,alarm,0.06182,ok,2,term_months,0.36235,2008-07,more defaults,True,2010-01,18.0
+2008,scorecard,6.40318,alarm,0.14927,warning,4,channel,8.6574,2008-07,more defaults,True,2011-01,30.0
+2008,lightgbm,6.03832,alarm,0.1236,warning,4,channel,8.6574,2008-08,more defaults,True,2011-01,29.0
+2009,scorecard,1.88518,warning,0.70327,alarm,6,channel,7.50052,,,,2012-01,
+2009,lightgbm,1.49105,ok,0.65738,alarm,6,channel,7.50052,,,,2012-01,
+2010,scorecard,1.13199,ok,0.48083,alarm,6,channel,7.35045,,,,2013-01,
+2010,lightgbm,0.79591,ok,0.24884,warning,6,channel,7.35045,,,,2013-01,
+2011,scorecard,0.53104,warning,0.17402,warning,6,channel,5.22253,,,,2014-01,
+2011,lightgbm,0.39309,alarm,0.08958,ok,6,channel,5.22253,2011-11,fewer defaults,True,2014-01,26.0
+2012,scorecard,0.54116,warning,0.1759,warning,7,channel,4.19984,,,,2015-01,
+2012,lightgbm,0.34415,alarm,0.05114,ok,7,channel,4.19984,2012-12,fewer defaults,True,2015-01,25.0
+2013,scorecard,0.37809,alarm,0.0675,ok,5,channel,3.72405,2013-11,fewer defaults,True,2016-01,26.0
+2013,lightgbm,0.27681,alarm,0.03364,ok,5,channel,3.72405,2013-09,fewer defaults,True,2016-01,28.0
+2014,scorecard,0.39281,alarm,0.04267,ok,3,channel,3.42412,2015-02,fewer defaults,True,2017-01,23.0
+2014,lightgbm,0.34914,alarm,0.05317,ok,3,channel,3.42412,2014-09,fewer defaults,True,2017-01,28.0
+2015,scorecard,0.45361,alarm,0.05416,ok,2,channel,3.09032,2015-08,fewer defaults,True,2018-01,29.0
+2015,lightgbm,0.40617,alarm,0.04651,ok,2,channel,3.09032,2015-08,fewer defaults,True,2018-01,29.0
+2016,scorecard,0.65892,warning,0.05974,ok,3,channel,2.86615,2016-08,fewer defaults,True,2019-01,29.0
+2016,lightgbm,0.59414,warning,0.05198,ok,3,channel,2.86615,2016-08,fewer defaults,True,2019-01,29.0
+2017,scorecard,0.74112,ok,0.08311,ok,4,channel,2.66944,2017-10,fewer defaults,False,2020-01,27.0
+2017,lightgbm,0.72118,ok,0.0709,ok,4,channel,2.66944,2017-10,fewer defaults,False,2020-01,27.0
+2018,scorecard,2.39627,alarm,0.09709,ok,6,channel,2.49889,2018-09,fewer defaults,False,2021-01,28.0
+2018,lightgbm,2.21921,alarm,0.09685,ok,6,channel,2.49889,2018-09,fewer defaults,False,2021-01,28.0
+2019,scorecard,4.89834,alarm,0.10008,warning,5,channel,2.42367,2020-06,more defaults,True,2022-01,19.0
+2019,lightgbm,4.49704,alarm,0.10453,warning,5,channel,2.42367,2020-06,more defaults,True,2022-01,19.0
+2020,scorecard,2.48091,alarm,0.17236,warning,4,channel,2.2267,2020-06,more defaults,True,2023-01,31.0
+2020,lightgbm,2.29174,alarm,0.17944,warning,4,channel,2.2267,2020-06,more defaults,True,2023-01,31.0
+2021,scorecard,1.08526,ok,0.12838,warning,4,channel,2.03788,2021-10,more defaults,False,2024-01,27.0
+2021,lightgbm,0.9896,ok,0.12273,warning,4,channel,2.03788,2021-10,more defaults,False,2024-01,27.0

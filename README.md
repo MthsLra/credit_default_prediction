@@ -2,7 +2,7 @@
 
 Predicts which mortgages will fall 90 or more days behind within two years, and tests the model the way a bank would: on later years, with calibrated probabilities, explanations and drift monitoring.
 
-**Status:** the data pipeline, both models, calibration, approval cutoffs and explanations are done, using a sample of 1.375 million loans. Drift monitoring comes next. See [PLAN.md](PLAN.md) for the full plan.
+**Status:** the data pipeline, both models, calibration, approval cutoffs, explanations and drift monitoring are done, using a sample of 1.375 million loans. A scoring API comes next. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Results so far
 Both models are tested on each origination year from 2005 to 2021. Each test trains only on loans whose two-year outcome was already known when that year began.
@@ -46,6 +46,20 @@ SHAP values split each LightGBM prediction into the push from each input. The sc
 
 Credit score matters most in both models. Among the 10% of loans LightGBM rates riskiest, the models agree on the main reason about 80% of the time.
 
+## Could monitoring have warned us?
+I replayed 2005 to 2021 as if live, with alert limits fixed in advance, and compared two signals.
+
+![Early defaults and drift in predicted risk over time](reports/drift_timeline.png)
+
+- **Watching early defaults works.** Comparing each month's new defaults with the number expected gave a warning in September 2007 and an alarm in January 2008. For COVID, the alarm came in June 2020, as soon as loans could be 90 days late.
+- **It is much faster than waiting for final outcomes.** When a year's loans set off an alarm, it came 18 to 31 months before that year's two-year results were in. For LightGBM, 10 of 13 such alarms pointed the right way.
+- **Watching the incoming loans gave no useful warning of either crisis.** The usual drift measure, PSI, stayed quiet on predicted risk through 2006 and 2007, and only just touched its warning limit in early 2019. It peaked in 2009, once the loans being made had already changed. The crises changed the economy more than the look of the loans.
+- **Watching every input is too noisy.** In 65 of the 68 quarters, at least one input was in alarm.
+- **Short spikes have local causes.** Nearly half the defaults in the late 2005 spike were in Louisiana, after Hurricane Katrina. Two thirds of those in late 2017 were in Florida, after Hurricane Irma.
+
+This detects a crisis early, but does not predict one. [drift_by_year.csv](reports/drift_by_year.csv) has the details, and [drift_inputs.png](reports/drift_inputs.png) shows which inputs changed.
+
+## Results by group
 Results by region, purpose, first-time buyer status and credit score are in [segments.csv](reports/segments.csv). Allowing for each year's overall level, both models predict too many defaults for credit scores below 620 and for the Midwest.
 
 ## Run it
@@ -66,6 +80,8 @@ python -m credit.backtest --table data/synthetic/model_table.parquet \
   --reports data/synthetic/reports --private data/synthetic/reports --test-years 2007 2008 --no-tracking
 python -m credit.analysis --predictions data/synthetic/reports/predictions \
   --perf data/synthetic/perf --reports data/synthetic/reports
+python -m credit.monitor --table data/synthetic/model_table.parquet \
+  --predictions data/synthetic/reports/predictions --reports data/synthetic/reports
 ```
 
 ## Use the real data
@@ -73,7 +89,7 @@ The data can't be included here because Freddie Mac's terms prohibit redistribut
 
 1. Register for free and find the sample files through the [dataset page](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset).
 2. Put the `sample_YYYY.zip` files in `data/raw/` without unzipping them.
-3. Run `python -m credit.pipeline` to build the modelling table, then `python -m credit.backtest` to run the yearly tests (about 5 minutes on an M1 Mac) and `python -m credit.analysis` for the rest.
+3. Run `python -m credit.pipeline` to build the modelling table, then `python -m credit.backtest` to run the yearly tests (about 5 minutes on an M1 Mac) then `python -m credit.analysis` and `python -m credit.monitor` (about 2 minutes) for the rest.
 
 Results go to `reports/`. Everything under `data/` stays out of Git, including the scorecard's points tables.
 
